@@ -262,7 +262,7 @@ function telaInicio(){const e=S.estado;if(!e)return;const g=e.guardar;
     <div class="track"><div class="meta" style="width:${Math.min(pv,pm)}%;${pv>pm?'border-radius:99px 0 0 99px':''}"></div>${pv>pm?`<div class="ext" style="left:${pm}%;width:${pv-pm}%"></div>`:''}<div class="mk" style="left:${pm}%"></div></div>
     <div class="escala"><span style="left:0">0</span><span style="${pm>85?'right:0':'left:'+pm+'%;transform:translateX(-50%)'};color:var(--texto)">meta ${R(g.meta)}</span>${pv-pm>32?`<span style="right:0">${R(g.vai_guardar)}</span>`:''}</div>
     ${prox?`<div class="sub" style="margin-top:8px">${prox}</div>`:''}
-    <div class="comp2"><div><div class="rot" style="font-size:10px">já investido</div><div class="v num">${R(g.investido)}</div><div class="s">${ultInv?'último em '+ultInv.data.slice(8)+'/'+ultInv.data.slice(5,7):'nada ainda'}</div></div>
+    <div class="comp2"><div><div class="rot" style="font-size:10px">já investido</div><div class="v num">${R(g.investido)}</div><div class="s">${g.investido?'em '+nomeMes(e.mes):'nada ainda este mês'}</div></div>
      <div><div class="rot" style="font-size:10px;color:${g.parado<0?'var(--vermelho)':'#F5C96B'}">parado na conta</div><div class="v num" style="color:${g.parado<0?'var(--vermelho)':'#F5C96B'}">${R(g.parado)}</div><div class="s">depois de todas as contas</div></div></div>
     <details style="margin-top:12px"><summary class="link" style="list-style:none">de onde vem esse número ›</summary><div style="margin-top:8px">
      <div class="lin"><span>Renda de ${nomeMes(e.mes)}${e.salario_registrado?'':' <span style="color:var(--apagado)">(parte estimada)</span>'}</span><span class="num">${R(g.renda)}</span></div>
@@ -335,7 +335,7 @@ function desenharGastos(p,foco){const r=p.resumo;$('g-modo').textContent={histor
  const fora=p.categorias.filter(c=>c.fora);
  const hist=p.historico.map(h=>h.parcial&&h.mes===S.estado.mes?Object.assign({},h,{sobra:S.estado.guardar.vai_guardar,projecao:true}):h).slice(-6);
  const meta=S.estado.guardar.meta,mx=Math.max(meta*1.6,...hist.map(h=>h.sobra),1);
- const corM=v=>v>=S.estado.guardar.n2?'#F5C96B':v>=meta?'var(--verde)':v>=meta*.75?'var(--amarelo)':'var(--laranja)';
+ const corM=v=>v>=S.estado.guardar.n2?'#F5C96B':v>=meta?'var(--verde)':'var(--laranja)';
  const atual=p.mes===S.estado.mes?S.estado.guardar:(S.estado.outro&&p.mes===S.estado.outro.mes?S.estado.outro.guardar:null);
  const valorMes=atual?atual.vai_guardar:(hist.find(h=>h.mes===p.mes)||{}).sobra;
  const el=$('g-corpo');el.classList.remove('carregando');
