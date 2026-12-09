@@ -1,5 +1,5 @@
 // Guarda a tela do app para abrir rápido. Os dados sempre vêm da planilha.
-const CACHE = 'poupa-v1';
+const CACHE = 'poupa-v11';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'icone-180.png']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
